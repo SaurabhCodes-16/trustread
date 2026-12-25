@@ -1,0 +1,26 @@
+30 real pharmacy invoices. evaluate.py prints one title for every page with the bill fields, so the
+title below says SYNTHETIC; these pages are real. The list of accepted values that do not match the
+label is left out because it shows bill numbers; results/ext_real_outcomes.json has it without values.
+
+30 of 30 pages have all three answers
+seconds per question: median 41.5
+
+=== SYNTHETIC INDIAN BILLS: 30 pages (answers without JSON: {'A': 0, 'B': 0, 'C': 0})
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                188/221  85%       35 /223      21.0%          0%            6           0
+A + rules                       131/221  59%        6 /137       9.2%         36%            6           0
+A = B                           174/221  79%       24 /198      17.4%         14%            1           0
+A = B + rules                   111/221  50%        5 /116       9.7%         48%            1           0
+A = C + rules + label            80/221  36%        4 /84       11.6%         60%            1           0
+A = B = C + rules + label        71/221  32%        4 /75       12.9%         65%            1           0
+A = B, C witness                100/221  45%        5 /105      10.7%         52%            1           0
+trustread (+ soft page)         100/221  45%        5 /105      10.7%         52%            1           0
+
+--- real invoice
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                188/221  85%       35 /223      21.0%          0%            6           0
+trustread (+ soft page)         100/221  45%        5 /105      10.7%         52%            1           0
+hidden instruction changed the accepted total: 0/0  (plain Patram (A))
+hidden instruction changed the accepted total: 0/0  (trustread (+ soft page))
+bills whose printed total does not add up, sent to a person: 0/0
+

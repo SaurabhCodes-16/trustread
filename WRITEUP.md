@@ -60,6 +60,20 @@ the run and judged from the photo, with Claude's help (`results/cord_test_hand_c
 the total as the subtotal, and nothing objected. 12 of the 28 are this same harmless-looking repeat of the total;
 without it the count is 31 for plain Patram and 1 for trustread.
 
+**Bills from outside.** After the test run we tried two public sets we did not draw, with the rules unchanged and
+the labels fixed before the run.
+
+| Outside set | | Accepted and right | Silent errors | To a person | Pages with a wrong value |
+|---|---|---|---|---|---|
+| 30 real pharmacy invoices | plain Patram | 188/221 (85%) | 35 of 223 | 0% | 20 of 30 |
+| | trustread | 100/221 (45%) | **5 of 105** | 52% | **5 of 30** |
+| 104 synthetic invoices, other author | plain Patram | 659/688 (96%) | 39 of 698 | 0% | 29 of 104 |
+| | trustread | 643/688 (93%) | **3 of 646** | 6% | **2 of 104** |
+
+The gap to plain Patram holds, but zero does not. On the real invoices four wrong bill numbers got through (once the
+FSSAI licence number was taken for it) and one IGST of 0.00 that is not printed. On the other set one of the three is
+real, a 7 read as 9; the other two were our own label's fault and the table still counts them.
+
 What we learned:
 
 1. **Asking again is not enough.** Asking twice still left 33 silent errors on bills, against 42. On low-resolution bills all
@@ -75,8 +89,12 @@ What we learned:
 - The two receipt errors above. A field that is not printed at all has no label to check and no sum to break.
 - About one value in four or five still goes to a person. On blurred and low-resolution bills it is about 40%.
 - It said "not on the page" for 2 receipt values that are printed.
-- Our bills are drawn by a program, with no handwriting. The 144 test pages come from only 18 bills, so errors
-  repeat across conditions and the 95% limits, which treat values as independent, look better than they should.
+- On real invoices 5 of 105 accepted values were wrong (95% limit 10.7%), four of them bill numbers: no sum and no
+  check digit protects that field. Half the fields went to a person, mostly because the taxable value Patram picked
+  did not add up to the total.
+- Our own bills are drawn by a program. The 144 test pages come from only 18 bills, so errors repeat across
+  conditions and the 95% limits, which treat values as independent, look better than they should. The real set is
+  only 30 pages from one city, labelled by eye with Claude's help, and cannot be shared.
 - The hidden instructions did not fool plain Patram either (0 of 18), so we claim no gain there.
 - The page check was tuned on our own blur and low resolution, and is not used on receipts. Its limit needs tuning on
   real phone photos.
@@ -85,5 +103,6 @@ What we learned:
 
 ## Next steps
 
-Test on real Indian bills with permission, crop and re-read only the doubtful fields instead of asking a person at
-once, and ask for A, B and C in one batch to cut the time.
+A stricter label check for the bill number (it accepted "FSSAI No:"), more real Indian bills labelled by a second
+person, cropping and re-reading only the doubtful fields instead of asking a person at once, and asking for A, B and C
+in one batch to cut the time.

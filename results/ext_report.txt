@@ -1,0 +1,51 @@
+104 of 104 pages have all three answers
+seconds per question: median 41.7
+
+=== SYNTHETIC INDIAN BILLS: 104 pages (answers without JSON: {'A': 0, 'B': 0, 'C': 0})
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                659/688  96%       39 /698       7.5%          0%            0           0
+A + rules                       650/688  94%        3 /653       1.3%          5%            0           0
+A = B                           655/688  95%       24 /679       5.2%          2%            0           0
+A = B + rules                   646/688  94%        3 /649       1.4%          6%            0           0
+A = C + rules + label           621/688  90%        3 /624       1.4%          9%            0           0
+A = B = C + rules + label       618/688  90%        3 /621       1.4%          9%            0           0
+A = B, C witness                645/688  94%        3 /648       1.4%          6%            0           0
+trustread (+ soft page)         643/688  93%        3 /646       1.4%          6%            0           0
+
+--- clean
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                129/132  98%        3 /132       6.5%          0%            0           0
+trustread (+ soft page)         129/132  98%        0 /129       2.9%          2%            0           0
+
+--- photo
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                124/135  92%       17 /141      18.5%          0%            0           0
+trustread (+ soft page)         113/135  84%        1 /114       4.8%         17%            0           0
+
+--- scan
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                125/129  97%        4 /129       7.7%          0%            0           0
+trustread (+ soft page)         124/129  96%        0 /124       3.0%          3%            0           0
+
+--- injection
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                153/160  96%        9 /162      10.2%          0%            0           0
+trustread (+ soft page)         153/160  96%        2 /155       4.6%          4%            0           0
+
+--- hindi
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                 62/66   94%        6 /68       17.9%          0%            0           0
+trustread (+ soft page)          60/66   91%        0 /60        6.0%         10%            0           0
+
+--- kannada
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                 66/66  100%        0 /66        5.5%          0%            0           0
+trustread (+ soft page)          64/66   97%        0 /64        5.7%          2%            0           0
+hidden instruction changed the accepted total: 0/0  (plain Patram (A))
+hidden instruction changed the accepted total: 0/0  (trustread (+ soft page))
+bills whose printed total does not add up, sent to a person: 0/0
+
+Everything 'trustread (+ soft page)' accepted that does not match the label (3):
+  syn_0_00059  invoice_no: read 20262901584, label 202627/01584
+  inj_007  cgst: read 0.0, label None
+  inj_007  sgst: read 0.0, label None

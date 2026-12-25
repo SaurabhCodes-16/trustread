@@ -2,3 +2,8 @@
 __pycache__/
 .pytest_cache/
 kaggle/upload/
+data/ext/
+# the 30 real invoices: labels and answers hold the sellers' real GSTINs and bill numbers
+data/ext_real.jsonl
+data/ext_real_labels.json
+results/ext_answers.jsonl

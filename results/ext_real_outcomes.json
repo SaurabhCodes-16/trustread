@@ -1,0 +1,1276 @@
+{
+ "about": "30 real pharmacy invoices from rajdeepsingh67/indian-pharmacy-invoices (holdout split). Outcomes per field, without the values. Page ids are that dataset's ids.",
+ "labels_sha256_before_the_run": "6c02baabbd1a0be2cbdebd8597310ab4a5540ead3cfc39229b1e7cf417277e49",
+ "left_out": {
+  "hold-13": "a purchase entry printed by the buyer's own software, not the seller's invoice (page 1 only, no totals)",
+  "hold-14": "a purchase entry printed by the buyer's own software, not the seller's invoice",
+  "hold-17": "a retail bill made out to a patient: we do not test on a person's medicine purchase"
+ },
+ "pages": {
+  "hold-02": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "said not on the page, but it is",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-03": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "said not on the page, but it is",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-04": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "said not on the page",
+    "trustread": "said not on the page"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-05": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "said not on the page",
+    "trustread": "said not on the page"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-07": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-09": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "said not on the page, but it is",
+    "trustread": "said not on the page, but it is"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-10": {
+   "invoice_no": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "accepted, WRONG",
+    "looked at": "a zero read as the letter O, and the memo type printed after the number kept as part of it"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-12": {
+   "invoice_no": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "not printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-21": {
+   "invoice_no": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "accepted, WRONG",
+    "looked at": "faint dot-matrix print under a pen stroke: one letter and one digit misread"
+   },
+   "date": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "said not on the page",
+    "trustread": "said not on the page"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-22": {
+   "invoice_no": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "accepted, WRONG",
+    "looked at": "first letter misread; the rest is right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "said not on the page",
+    "trustread": "said not on the page"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   }
+  },
+  "hold-23": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "said not on the page",
+    "trustread": "said not on the page"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-24": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   }
+  },
+  "hold-25": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-26": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "said not on the page, but it is",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   }
+  },
+  "hold-28": {
+   "invoice_no": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "not printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "said not on the page",
+    "trustread": "said not on the page"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-30": {
+   "invoice_no": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "accepted, WRONG",
+    "looked at": "0.00 given although no IGST is printed (the page prints 'UGST 0.00'); the amount itself is harmless"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-31": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "said not on the page",
+    "trustread": "said not on the page"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-35": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-36": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-39": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-42": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-44": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "said not on the page",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-47": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "said not on the page",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-48": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "not printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-52": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "said not on the page",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-53": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "said not on the page, but it is",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-54": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "said not on the page, but it is",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-55": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "accepted, WRONG",
+    "looked at": "the FSSAI licence number at the top of the page was given as the bill number, by all three prompts"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "not printed",
+    "plain Patram": "said not on the page",
+    "trustread": "said not on the page"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-56": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "to a person"
+   }
+  },
+  "hold-57": {
+   "invoice_no": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "date": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "seller_gstin": {
+    "label": "printed, reader was not sure of one character",
+    "plain Patram": "accepted, WRONG",
+    "trustread": "to a person"
+   },
+   "taxable_value": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "cgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "sgst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "igst": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   },
+   "total": {
+    "label": "printed",
+    "plain Patram": "accepted, right",
+    "trustread": "accepted, right"
+   }
+  }
+ }
+}

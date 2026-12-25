@@ -4,8 +4,11 @@ import os
 import shutil
 import sys
 
-split = sys.argv[1]  # dev or test
-cord = {"dev": "validation", "test": "test"}[split]
+split = sys.argv[1]  # dev, test or ext
+# the manifests of each set; `ext` is bills from other people (make_ext.py), its first manifest is not scored
+RUN = {"dev": ["dev", "cord_validation"], "test": ["test", "cord_test"], "ext": ["ext_check", "ext_real", "ext_other"]}[split]
+RUN = [m for m in RUN if os.path.exists(os.path.join("data", m + ".jsonl"))]  # ext_real is not in the public repo
+SCORE = [m for m in RUN if m != "ext_check"]
 up = os.path.join("kaggle", "upload", split)
 shutil.rmtree(up, ignore_errors=True)
 ds, nb_dir = os.path.join(up, "dataset"), os.path.join(up, "notebook")
@@ -13,9 +16,9 @@ os.makedirs(nb_dir)
 shutil.copytree("trustread", os.path.join(ds, "code", "trustread"), ignore=shutil.ignore_patterns("__pycache__"))
 for f in ("run_patram.py", "evaluate.py", "make_cord.py"):
     shutil.copy(f, os.path.join(ds, "code"))
-shutil.copytree(os.path.join("data", split), os.path.join(ds, "data", split))
-for f in (f"{split}.jsonl", f"cord_{cord}.jsonl"):
-    shutil.copy(os.path.join("data", f), os.path.join(ds, "data"))
+shutil.copytree(os.path.join("data", split), os.path.join(ds, "data", split), ignore=shutil.ignore_patterns("*.parquet", "*.jsonl"))
+for m in RUN:
+    shutil.copy(os.path.join("data", m + ".jsonl"), os.path.join(ds, "data"))
 
 USER = os.environ["KAGGLE_USERNAME"]
 json.dump({"title": f"trustread-{split}", "id": f"{USER}/trustread-{split}", "licenses": [{"name": "CC-BY-4.0"}]},
@@ -57,8 +60,8 @@ ROOT = os.path.dirname(os.path.dirname(found[0]))
 shutil.copytree(ROOT + "/code", "/tmp/code", dirs_exist_ok=True)
 os.chdir("/tmp/code")
 print(ROOT, os.listdir(ROOT))'''),
-    ("code", f'''!python run_patram.py {{ROOT}}/data/{split}.jsonl {{ROOT}}/data/cord_{cord}.jsonl --images {{ROOT}}/data --out /kaggle/working/{split}_answers.jsonl --max-minutes 630'''),
-    ("code", f'''!python evaluate.py --manifest {{ROOT}}/data/{split}.jsonl {{ROOT}}/data/cord_{cord}.jsonl --answers /kaggle/working/{split}_answers.jsonl'''),
+    ("code", f'''!python run_patram.py {" ".join("{ROOT}/data/" + m + ".jsonl" for m in RUN)} --images {{ROOT}}/data --out /kaggle/working/{split}_answers.jsonl --max-minutes 630'''),
+    ("code", f'''!python evaluate.py --manifest {" ".join("{ROOT}/data/" + m + ".jsonl" for m in SCORE)} --answers /kaggle/working/{split}_answers.jsonl'''),
 ]
 nb = {"cells": [], "nbformat": 4, "nbformat_minor": 5,
       "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}}
