@@ -5,6 +5,7 @@ import pytest
 
 from evaluate import score
 from make_data import build
+from reproduce import main as reproduce
 from run_patram import run
 from trustread.bills import KINDS, LAYOUTS, make_bill, money
 from trustread.decide import POLICIES, decide
@@ -147,6 +148,12 @@ def test_page_check_tells_soft_from_sharp():
         assert not is_soft(f"data/dev/1000_{name}.jpg"), name
     for name in ("blur", "lowres"):
         assert is_soft(f"data/dev/1000_{name}.jpg"), name
+
+
+@pytest.mark.parametrize("name", ["dev", "test"])
+def test_saved_answers_still_give_the_saved_report(name, capsys):
+    """The rules were frozen before the test run: a change to them shows up here."""
+    assert reproduce([name]) == {name: "same"}
 
 
 def test_read_bill_gives_every_field_a_status():

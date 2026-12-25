@@ -69,7 +69,7 @@ def other():
                                   "seller_gstin": lab["supplier"]["gstin"], "taxable_value": money(t["taxable_value"]),
                                   "cgst": money(t["cgst"]), "sgst": money(t["sgst"]), "igst": money(t["igst"]),
                                   "total": money(t["grand_total"])}})
-    write("ext_other", rows)
+    return rows
 
 
 def real():
@@ -100,7 +100,7 @@ def check():
 
 
 if __name__ == "__main__":
-    other()
+    write("ext_other", other())
     check()
     if os.path.exists("data/ext_real_labels.json"):
         real()

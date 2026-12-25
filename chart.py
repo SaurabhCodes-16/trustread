@@ -1,4 +1,4 @@
-"""Final test numbers with the hand check added, and the two charts in the README. No GPU.
+"""Final test numbers with the hand check added, the two charts in the README and the example of the write-up. No GPU.
 
     python chart.py
 """
@@ -115,11 +115,36 @@ def draw_tradeoff(rows, path):
     fig.savefig(path, dpi=170)
 
 
-if __name__ == "__main__":
-    rows = numbers()
+def example(path, bill="5016", scale=3):
+    """One line of a test bill, from its sharp copy and from the low-resolution copy that Patram was given."""
+    from matplotlib import font_manager
+    from PIL import Image, ImageDraw, ImageFont
+
+    font = ImageFont.truetype(font_manager.findfont("DejaVu Sans"), 16 * scale)
+    parts = ((44, 172, 272, 208), (634, 172, 858, 208))  # the bill number and the date, without the gap between them
+    half = sum(b[2] - b[0] for b in parts) + 30
+    out = Image.new("RGB", ((2 * half + 70) * scale, 62 * scale), "white")
+    pen = ImageDraw.Draw(out)
+    for i, (name, title) in enumerate((("clean", "as printed"), ("lowres", "the low-resolution copy Patram was given"))):
+        page, x = Image.open(f"data/test/{bill}_{name}.jpg"), i * (half + 70)
+        pen.text(((x + 6) * scale, 0), title, font=font, fill=MUTED)
+        for b in parts:
+            cut = page.crop(b)
+            out.paste(cut.resize((cut.width * scale, cut.height * scale), Image.LANCZOS), (x * scale, 26 * scale))
+            x += cut.width + 30
+    out.save(path)
+
+
+def show(rows):
     for r in rows:
         print(f"{r['set']:24}{r['policy']:14}right {r['right']}/{r['printed']} {r['right'] / r['printed']:.0%}   silent "
               f"{r['wrong']}/{r['accepted']} {r['wrong'] / r['accepted']:.1%}   limit {r['upper']:.1%}   person {r['person']:.0%}   "
               f"pages with a silent error {r['bad_pages']}/{r['pages']}   pages nobody has to open {r['alone']}")
+
+
+if __name__ == "__main__":
+    rows = numbers()
+    show(rows)
     draw(rows, "results/test_chart.png")
     draw_tradeoff(numbers(STEPS), "results/test_tradeoff.png")
+    example("results/example_lowres.png")

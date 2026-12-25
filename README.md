@@ -158,6 +158,18 @@ not a seller's invoice, and one is a retail bill made out to a patient, which we
 The receipt photo in `demo/` is from [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) by NAVER CLOVA,
 licensed CC BY 4.0. The other CORD photos are not in this repo; `make_cord.py` downloads them.
 
+## Check the numbers without a GPU
+
+```bash
+pip install -r requirements.txt
+python reproduce.py
+```
+
+It scores Patram's saved answers again (dev, test and the other author's invoices, whose 104 pages it downloads
+first) and says for each set whether the report is the one saved in `results/`. The first run took us about two
+minutes because of the download, later ones ten seconds. The 30 real invoices are left out, because their pages
+cannot be shared.
+
 ## Try it without a GPU
 
 Open `demo/index.html`: five pages with saved Patram answers, what plain Patram would file, and what trustread does.
@@ -193,7 +205,7 @@ python -m pytest
 ## Known limits
 
 - Our own Indian bills are drawn by a program, so they are cleaner and more alike than real ones. The outside check
-  has only 30 real invoices, all from pharmacy wholesalers in one city, and on them trustread let 5 wrong values
+  has only 30 real invoices, all from pharmacy wholesalers in one state, and on them trustread let 5 wrong values
   through and sent half the fields to a person.
 - The labels of those 30 invoices were read by eye with Claude's help, not by an independent labeller, and the pages
   cannot be shared here, so that part cannot be rerun from this repo.
