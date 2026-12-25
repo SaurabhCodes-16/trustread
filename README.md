@@ -3,8 +3,8 @@
 Built for Track 3 (Zero silent errors) of the Patram Innovision Hackathon. Patram 1.5 reads the bill. This project
 decides, for every field, whether to **accept** the value, **send it to a person**, or **abstain**.
 
-On held-out pages it cut silent errors from 42 to 0 on synthetic Indian bills and from 43 to 2 on real receipts. The
-price: about one value in four or five goes to a person.
+On held-out pages, plain Patram files at least one wrong value on **34 of 144 bills** and 31 of 100 receipts.
+trustread does so on **0 bills and 1 receipt**. (If a total repeated as the subtotal is not counted, 31 becomes 22.) The price: about one field in four or five goes to a person.
 
 ## The problem
 
@@ -45,6 +45,10 @@ The rules were frozen before this run, and these pages were not used to choose t
 | | asked twice | 289/324 (89%) | 11 of 304 | 6.4% | 11% |
 | | trustread | 234/324 (72%) | **2 of 240** | 3.0% | 24% |
 
+![Accepted values that are right, against fields sent to a person](results/test_tradeoff.png)
+
+Each dot adds one check. On bills the last step is the page check; on receipts it is the witness.
+
 ![Silent errors and accepted values on the test sets](results/test_chart.png)
 
 CORD leaves some printed amounts unlabelled, so every receipt where an accepted value had no label was opened after
@@ -55,7 +59,7 @@ without it the count is 31 for plain Patram and 1 for trustread.
 
 The 144 bill pages come from 18 bills, so errors repeat and the limits on bills look better than they should.
 
-`python chart.py` prints this table and draws the chart; `results/test_report.txt` has every condition.
+`python chart.py` prints this table and draws both charts; `results/test_report.txt` has every condition.
 
 ## Results on the dev set
 
@@ -93,6 +97,8 @@ Open `demo/index.html`: five pages with saved Patram answers, what plain Patram 
 `python demo.py` builds it again.
 
 ## Run it
+
+On Kaggle, with your own bill: open `kaggle/try_it.ipynb` there, choose GPU T4 x2, add `HF_TOKEN` as a secret and run it.
 
 One bill, every field with a status and a reason (needs the GPU):
 

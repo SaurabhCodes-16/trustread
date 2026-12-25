@@ -47,7 +47,12 @@ and simply asking twice.
 | | asked twice | 289/324 (89%) | 11 of 304 | 6.4% | 11% |
 | | trustread | 234/324 (72%) | **2 of 240** | 3.0% | 24% |
 
-![Silent errors and accepted values on the test sets](results/test_chart.png)
+Counted by page: plain Patram files at least one wrong value on **34 of 144 bills** and 31 of 100 receipts.
+trustread does so on **0 bills and 1 receipt**. (If a total repeated as the subtotal is not counted, 31 becomes 22.)
+
+![Accepted values that are right, against fields sent to a person](results/test_tradeoff.png)
+
+Each dot adds one check. On bills the last step is the page check; on receipts it is the witness.
 
 CORD leaves some printed amounts unlabelled, so every receipt where an accepted value had no label was opened after
 the run and judged from the photo, with Claude's help (`results/cord_test_hand_check.json`). That added 28 errors to plain Patram, 6 to asking twice and

@@ -1,4 +1,4 @@
-"""Final test numbers with the hand check added, and the chart in the README. No GPU.
+"""Final test numbers with the hand check added, and the two charts in the README. No GPU.
 
     python chart.py
 """
@@ -10,10 +10,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from evaluate import FINAL, PLAIN, score, upper95
+from evaluate import FINAL, PLAIN, run, score, upper95
 from trustread.quality import is_soft
 
 NAMES = {PLAIN: "plain Patram", "A = B": "asked twice", FINAL: "trustread"}
+# Every check adds to the one before it. "witness" is prompt C, which also reports the printed label.
+STEPS = {PLAIN: "plain Patram", "A = B": "asked twice", "A = B + rules": "+ rules", "A = B, C witness": "+ witness", FINAL: "trustread"}
 INK, MUTED, BLUE, GREY = "#191919", "#666666", "#257de0", "#b4b4b4"
 
 
@@ -22,7 +24,7 @@ def load(path):
         return [json.loads(x) for x in f]
 
 
-def numbers():
+def numbers(names=NAMES):
     answers = {}
     for r in load("results/test_answers.jsonl"):
         answers.setdefault(r["id"], {})[r["prompt"]] = r["text"]
@@ -34,14 +36,17 @@ def numbers():
         for r in rows:
             if r["schema"] == "gst":
                 r["soft"] = is_soft(os.path.join("data", r["image"]))
-        for policy, label in NAMES.items():
+        for policy, label in names.items():
             n, errors = score(rows, answers, policy)
             seen = [f"{e[0]} {e[1]}" for e in errors if e[3] == "no label"]
             assert all((s in hand["right"]) != (s in hand["wrong"]) for s in seen)
             wrong = n["wrong"] + sum(s in hand["wrong"] for s in seen)
             accepted = n["right"] + n["wrong"] + len(seen)
+            bad = {e[0] for e in errors if e[3] != "no label" or f"{e[0]} {e[1]}" in hand["wrong"]}
+            alone = sum(all(d["status"] != "review" for d in run(r, answers, policy).values()) for r in rows)
             out.append(dict(set=name, policy=label, right=n["right"], printed=n["printed"], wrong=wrong,
-                            accepted=accepted, upper=upper95(wrong, accepted), person=n["review"] / n["fields"]))
+                            accepted=accepted, upper=upper95(wrong, accepted), person=n["review"] / n["fields"],
+                            bad_pages=len(bad), pages=len(rows), alone=alone))
     return out
 
 
@@ -74,9 +79,47 @@ def draw(rows, path):
     fig.savefig(path, dpi=170)
 
 
+def draw_tradeoff(rows, path):
+    """Accuracy among accepted values against the share sent to a person, one check at a time."""
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "text.color": INK})
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.1), sharey=True, facecolor="white")
+    # Where each label sits, in points from its dot. The two middle steps are close together on bills.
+    place = {"plain Patram": (9, -4), "asked twice": (9, -4), "+ rules": (-8, 8), "+ witness": (8, -12), "trustread": (0, 10)}
+    for ax, name in zip(axes, dict.fromkeys(r["set"] for r in rows)):
+        part = [r for r in rows if r["set"] == name]
+        if part[-1]["person"] == part[-2]["person"]:  # the page check is for bills only
+            part.pop(-2)
+        x, y = [100 * r["person"] for r in part], [100 - 100 * r["wrong"] / r["accepted"] for r in part]
+        ax.plot(x, y, color=GREY, lw=2, zorder=1)
+        for xx, yy, r in zip(x, y, part):
+            final = r["policy"] == "trustread"
+            ax.scatter(xx, yy, s=95 if final else 60, color=BLUE if final else "#8a8a8a", edgecolor="white", lw=2, zorder=2)
+            dx, dy = place[r["policy"]] if yy > 99.5 or not final else (0, 26)
+            ax.annotate(f"{r['policy']} {yy:.1f}%" if final or r["policy"] == "plain Patram" else r["policy"], (xx, yy), (dx, dy),
+                        textcoords="offset points", ha="center" if dx == 0 else "right" if dx < 0 else "left",
+                        fontweight="bold" if final else "normal")
+        ax.set_title(name, loc="left", fontsize=10.5, fontweight="bold", pad=10)
+        ax.set_xlim(-1.5, 32)
+        ax.set_ylim(86, 101.6)
+        ax.set_xticks(range(0, 31, 10), [f"{v}%" for v in range(0, 31, 10)])
+        ax.set_yticks(range(88, 101, 4), [f"{v}%" for v in range(88, 101, 4)])
+        ax.set_xlabel("fields sent to a person", color=MUTED)
+        ax.grid(axis="y", color="#ececec")
+        ax.set_axisbelow(True)
+        ax.tick_params(length=0, labelcolor=MUTED)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_color("#d0d0d0")
+    axes[0].set_ylabel("accepted values that are right", color=MUTED)
+    fig.tight_layout(w_pad=3)
+    fig.savefig(path, dpi=170)
+
+
 if __name__ == "__main__":
     rows = numbers()
     for r in rows:
         print(f"{r['set']:24}{r['policy']:14}right {r['right']}/{r['printed']} {r['right'] / r['printed']:.0%}   silent "
-              f"{r['wrong']}/{r['accepted']} {r['wrong'] / r['accepted']:.1%}   limit {r['upper']:.1%}   person {r['person']:.0%}")
+              f"{r['wrong']}/{r['accepted']} {r['wrong'] / r['accepted']:.1%}   limit {r['upper']:.1%}   person {r['person']:.0%}   "
+              f"pages with a silent error {r['bad_pages']}/{r['pages']}   pages nobody has to open {r['alone']}")
     draw(rows, "results/test_chart.png")
+    draw_tradeoff(numbers(STEPS), "results/test_tradeoff.png")
