@@ -1,0 +1,39 @@
+{
+  "how": "CORD left these fields empty. Each receipt photo was opened after the test run and judged by Claude, an AI assistant; the value counted as right only if the receipt prints that amount as that field. The rules were not changed.",
+  "right": {
+    "cord_test_18 subtotal": "Sub Total 156000",
+    "cord_test_37 total": "TOTAL 20.000",
+    "cord_test_39 total": "TOTAL HRG, cut at the edge; the three items add up to 3,112,800",
+    "cord_test_71 subtotal": "Sub Total 198000"
+  },
+  "wrong": {
+    "cord_test_9 tax": "Tunai (cash) read as tax",
+    "cord_test_9 total": "Kembalian (change) read as total",
+    "cord_test_12 subtotal": "no subtotal line; the total repeated",
+    "cord_test_12 tax": "no tax line; a 0 from another line",
+    "cord_test_12 cash": "CC.Visa.BCA, a card",
+    "cord_test_18 tax": "Tunai (cash) read as tax",
+    "cord_test_24 subtotal": "no subtotal line; the total repeated",
+    "cord_test_24 cash": "Debet Card",
+    "cord_test_37 subtotal": "no subtotal line; the total repeated",
+    "cord_test_38 cash": "720455 is not on the receipt",
+    "cord_test_39 cash": "BAYAR CREDIT CARD",
+    "cord_test_40 subtotal": "no subtotal line; the total repeated",
+    "cord_test_41 tax": "printed as Service Charge 5% +",
+    "cord_test_44 subtotal": "no subtotal line; the total repeated",
+    "cord_test_51 cash": "DEBIT BCA",
+    "cord_test_55 cash": "CARD",
+    "cord_test_64 subtotal": "no subtotal line; the total repeated",
+    "cord_test_67 subtotal": "no subtotal line; the total repeated",
+    "cord_test_71 tax": "Tunai (cash) read as tax",
+    "cord_test_73 subtotal": "no subtotal line; the total repeated",
+    "cord_test_79 subtotal": "no subtotal line; the total repeated",
+    "cord_test_82 cash": "VISA MASTER",
+    "cord_test_87 cash": "CREDIT CARD",
+    "cord_test_88 cash": "VISA 8945",
+    "cord_test_91 subtotal": "no subtotal line; the total repeated",
+    "cord_test_91 tax": "no tax line",
+    "cord_test_92 subtotal": "no subtotal line; the total repeated",
+    "cord_test_97 subtotal": "no subtotal line; the total repeated"
+  }
+}

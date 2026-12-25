@@ -1,0 +1,8 @@
+pillow
+numpy
+opencv-python-headless
+matplotlib
+pandas
+pyarrow
+huggingface_hub
+pytest

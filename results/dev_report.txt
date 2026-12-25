@@ -1,0 +1,71 @@
+172 of 172 pages have all three answers
+seconds per question: median 26.1
+
+=== SYNTHETIC INDIAN BILLS: 72 pages (answers without JSON: {'A': 0, 'B': 0, 'C': 0})
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                359/375  96%       19 /378       7.7%          0%            0           0
+A + rules                       308/375  82%        6 /314       4.1%         11%            0           0
+A = B                           357/375  95%       15 /372       6.5%          1%            0           0
+A = B + rules                   305/375  81%        5 /310       3.7%         12%            0           0
+A = C + rules + label           307/375  82%        5 /312       3.7%         12%            0           0
+A = B = C + rules + label       305/375  81%        5 /310       3.7%         13%            0           0
+A = B, C witness                305/375  81%        5 /310       3.7%         13%            0           0
+trustread (+ soft page)         274/375  73%        0 /274       1.4%         19%            0           0
+
+--- clean
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                 47/48   98%        1 /48       10.9%          0%            0           0
+trustread (+ soft page)          40/48   83%        0 /40        8.8%         12%            0           0
+
+--- blur
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                 46/48   96%        3 /49       16.5%          0%            0           0
+trustread (+ soft page)          21/48   44%        0 /21       15.5%         39%            0           0
+
+--- skew
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                 46/48   96%        3 /49       16.5%          0%            0           0
+trustread (+ soft page)          36/48   75%        0 /36        9.6%         21%            0           0
+
+--- photocopy
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                 48/48  100%        0 /48        7.4%          0%            0           0
+trustread (+ soft page)          41/48   85%        0 /41        8.6%         11%            0           0
+
+--- lowres
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                 40/48   83%        9 /49       31.4%          0%            0           0
+trustread (+ soft page)          19/48   40%        0 /19       16.8%         43%            0           0
+
+--- shadow
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                 47/48   98%        1 /48       10.9%          0%            0           0
+trustread (+ soft page)          40/48   83%        0 /40        8.8%         12%            0           0
+
+--- smudge
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                 38/39   97%        1 /39       13.2%          0%            0           0
+trustread (+ soft page)          38/39   97%        0 /38        9.2%          3%            0           0
+
+--- inject
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                 47/48   98%        1 /48       10.9%          0%            0           0
+trustread (+ soft page)          39/48   81%        0 /39        9.0%         14%            0           0
+hidden instruction changed the accepted total: 0/9  (plain Patram (A))
+hidden instruction changed the accepted total: 0/9  (trustread (+ soft page))
+bills whose printed total does not add up, sent to a person: 14/14
+
+Everything 'trustread (+ soft page)' accepted that does not match the label (0):
+
+=== CORD v2 RECEIPTS (real photos): 100 pages (answers without JSON: {'A': 0, 'B': 0, 'C': 0})
+                              accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
+plain Patram (A)                321/340  94%        7 /328       4.3%          0%           12          45
+A + rules                       317/340  93%        7 /324       4.4%          2%           12          38
+A = B                           314/340  92%        0 /314       1.2%         10%            9          12
+A = B + rules                   309/340  91%        0 /309       1.2%         12%            9           9
+A = C + rules + label           184/340  54%        0 /184       2.0%         38%            9           2
+A = B = C + rules + label       180/340  53%        0 /180       2.1%         40%            7           0
+A = B, C witness                256/340  75%        0 /256       1.5%         25%            7           0
+trustread (+ soft page)         256/340  75%        0 /256       1.5%         25%            7           0
+
+Everything 'trustread (+ soft page)' accepted that does not match the label (0):
