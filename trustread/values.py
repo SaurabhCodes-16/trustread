@@ -52,11 +52,12 @@ def convert(x, kind):
 
 
 def first_json(text):
-    """First JSON object in an answer, or None. Numbers stay text, so 23.000 is not read as 23."""
-    for m in re.finditer(r"\{", text or ""):
+    """First JSON object, or list of objects, in an answer, or None. Numbers stay text, so 23.000 is not read as 23."""
+    for m in re.finditer(r"[\[{]", text or ""):
         try:
             d, _ = json.JSONDecoder(parse_float=str, parse_int=str).raw_decode(text[m.start():])
-            return d
         except json.JSONDecodeError:
             continue
+        if isinstance(d, dict) or any(isinstance(x, dict) for x in d):
+            return d
     return None

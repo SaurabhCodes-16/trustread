@@ -1,4 +1,4 @@
-"""Final test numbers with the hand check added, the two charts in the README and the example of the write-up. No GPU.
+"""Final test numbers with the hand check added, the two charts and the example of the write-up. No GPU.
 
     python chart.py
 """

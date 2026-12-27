@@ -134,6 +134,34 @@ def test_witness_can_object_but_need_not_speak():
     assert status({"tax": {"label": "Tax", "amount": "500"}}, "tax") == "review"
 
 
+def _as_list(c, fields=tuple(RECEIPT.fields)):
+    return json.dumps([c.get(k) or {"label": None, "amount": None} for k in fields])
+
+
+def test_witness_that_answers_with_a_list_is_still_heard():
+    def statuses(c_text):
+        got = decide({**_receipt({}), "C": c_text}, RECEIPT, **FINAL)
+        return {k: got[k]["status"] for k in ("total", "cash")}
+
+    fits = {"total": {"label": "TOTAL", "amount": "72,000"}, "cash": {"label": "TUNAI", "amount": "72,000"}}
+    assert statuses(_as_list(fits)) == {"total": "accept", "cash": "accept"}
+    assert statuses("```json\n" + _as_list(fits) + "\n```") == {"total": "accept", "cash": "accept"}
+    assert statuses(json.dumps([fits])) == {"total": "accept", "cash": "accept"}  # the usual object in a list
+    # it can object, with another amount or with a label that does not fit
+    assert statuses(_as_list({**fits, "total": {"label": "TOTAL", "amount": "27,000"}}))["total"] == "review"
+    assert statuses(_as_list({**fits, "cash": {"label": "BCA Card", "amount": "72,000"}}))["cash"] == "review"
+    assert statuses(_as_list({"total": fits["cash"], "cash": fits["total"]})) == {"total": "review", "cash": "review"}
+
+
+def test_answers_that_cannot_be_matched_to_the_fields_go_to_review():
+    fits = {"total": {"label": "TOTAL", "amount": "72,000"}, "cash": {"label": "TUNAI", "amount": "72,000"}}
+    for text in (_as_list(fits, ("subtotal", "total", "cash", "change")),  # one field left out, but which?
+                 _as_list(fits)[:-20], json.dumps(fits)[:-5],              # cut off: only inner pieces are valid JSON
+                 json.dumps([{"total": "72,000"}, {"cash": "72,000"}]), '{"label": "TOTAL", "amount": "72,000"}'):
+        got = decide({**_receipt({}), "C": text}, RECEIPT, **FINAL)
+        assert {d["status"] for d in got.values()} == {"review"}, text
+
+
 def test_soft_page_sends_only_uncheckable_fields_to_a_person():
     v = {"invoice_no": "B/26-27/8603", "date": "10 Sep 2026", "seller_gstin": None, "taxable_value": None,
          "cgst": None, "sgst": None, "igst": None, "total": "4,991.00"}

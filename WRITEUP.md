@@ -57,10 +57,13 @@ GPU and compares with the saved reports. Only the 30 real invoices are left out:
 | | trustread | 547/750 (73%) | **0 of 547** | 0.7% | 19% |
 | Receipts | plain Patram | 303/324 (94%) | 43 of 350 | 16.1% | 0% |
 | | asked twice | 289/324 (89%) | 11 of 304 | 6.4% | 11% |
-| | trustread | 234/324 (72%) | **2 of 240** | 3.0% | 24% |
+| | trustread | 224/324 (69%) | **2 of 230** | 3.1% | 27% |
 
 Counted by page: plain Patram files at least one wrong value on **34 of 144 bills** and 31 of 100 receipts, trustread
 on **0 bills and 1 receipt**.
+
+One bug was fixed after the run: on 10 of 244 pages prompt C came back as a bare list and was ignored. Before the fix
+trustread had 234/324 and 2 of 240 on receipts; its numbers on bills did not change.
 
 CORD leaves some printed amounts unlabelled, so those were judged from the photo after the run, with Claude's help.
 The table includes them: 28 errors for plain Patram, 6 for asking twice and **2 for trustread**. Both are on one
@@ -91,7 +94,7 @@ What we learned:
    low-resolution pages. We added it after seeing this on dev; on test it sent all 9 to a person.
 3. **Check digits earn their place.** 27 of plain Patram's 42 errors on bills were in the GSTIN. None got through.
 4. **Wrong bills are found too.** All 28 pages whose visible total does not add up went to a person.
-5. **A strict third vote is wasteful.** It accepts 53% of receipt values. As a witness, the same answer gives 72%.
+5. **A strict third vote is wasteful.** It accepts 59% of receipt values. As a witness, the same answer gives 69%.
 
 ## Where it fails
 

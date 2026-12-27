@@ -3,12 +3,25 @@ from .schemas import label_ok
 from .values import UNREADABLE, convert, first_json
 
 
+def by_position(items, schema):
+    """Prompt C is sometimes answered with a bare list of {"label", "amount"}. With one item per field it follows the
+    order asked, and the label check still looks at every item. A shorter list does not say what it left out: None."""
+    if len(items) == 1 and isinstance(items[0], dict):
+        return items[0]  # the usual object, wrapped in a list
+    fits = all(x is None or isinstance(x, dict) and "label" in x and ("amount" in x or "value" in x) for x in items)
+    return dict(zip(schema.fields, items)) if fits and len(items) == len(schema.fields) else None
+
+
 def read_answer(text, schema):
-    """Values and printed labels from one answer, or None if it held no JSON."""
+    """Values and printed labels from one answer, or None if it held no JSON that can be matched to the fields."""
     d = first_json(text)
+    if isinstance(d, list):
+        d = by_position(d, schema)
     if not isinstance(d, dict):
         return None
     d = {str(k).lower().replace(" ", "_"): v for k, v in d.items()}
+    if d and not set(d) & set(schema.fields):
+        return None  # a piece of a broken answer: reading it as "nothing found" would silence the witness
     out = {}
     for name, kind in schema.fields.items():
         x, label = d.get(name), None
@@ -44,7 +57,7 @@ def decide(answers, schema, prompts=("A", "B", "C"), rules=True, labels=True, wi
         seen = [x for x in votes if x is not None]
         why = []
         if any(r is None for r in read.values()):
-            why.append("an answer was not valid JSON")
+            why.append("an answer could not be read")
         if not seen and not why:
             out[name] = {"value": None, "status": "abstain", "why": ["not on the page"]}
             continue

@@ -1,7 +1,7 @@
 172 of 172 pages have all three answers
 seconds per question: median 26.1
 
-=== SYNTHETIC INDIAN BILLS: 72 pages (answers without JSON: {'A': 0, 'B': 0, 'C': 0})
+=== SYNTHETIC INDIAN BILLS: 72 pages (answers that could not be read: {'A': 0, 'B': 0, 'C': 0})
                               accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
 plain Patram (A)                359/375  96%       19 /378       7.7%          0%            0           0
 A + rules                       308/375  82%        6 /314       4.1%         11%            0           0
@@ -57,15 +57,15 @@ bills whose printed total does not add up, sent to a person: 14/14
 
 Everything 'trustread (+ soft page)' accepted that does not match the label (0):
 
-=== CORD v2 RECEIPTS (real photos): 100 pages (answers without JSON: {'A': 0, 'B': 0, 'C': 0})
+=== CORD v2 RECEIPTS (real photos): 100 pages (answers that could not be read: {'A': 0, 'B': 0, 'C': 1})
                               accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
 plain Patram (A)                321/340  94%        7 /328       4.3%          0%           12          45
 A + rules                       317/340  93%        7 /324       4.4%          2%           12          38
 A = B                           314/340  92%        0 /314       1.2%         10%            9          12
 A = B + rules                   309/340  91%        0 /309       1.2%         12%            9           9
-A = C + rules + label           184/340  54%        0 /184       2.0%         38%            9           2
-A = B = C + rules + label       180/340  53%        0 /180       2.1%         40%            7           0
-A = B, C witness                256/340  75%        0 /256       1.5%         25%            7           0
-trustread (+ soft page)         256/340  75%        0 /256       1.5%         25%            7           0
+A = C + rules + label           227/340  67%        0 /227       1.7%         30%            9           2
+A = B = C + rules + label       223/340  66%        0 /223       1.7%         31%            7           0
+A = B, C witness                257/340  76%        0 /257       1.5%         25%            7           0
+trustread (+ soft page)         257/340  76%        0 /257       1.5%         25%            7           0
 
 Everything 'trustread (+ soft page)' accepted that does not match the label (0):

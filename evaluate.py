@@ -97,7 +97,7 @@ def main(manifests, answer_files, show=30):
         if not part:
             continue
         bad = {p: sum(read_answer(answers[r["id"]][p], SCHEMAS[schema]) is None for r in part) for p in "ABC"}
-        table(part, answers, POLICIES, f"=== {name}: {len(part)} pages (answers without JSON: {bad})")
+        table(part, answers, POLICIES, f"=== {name}: {len(part)} pages (answers that could not be read: {bad})")
         if schema == "gst":
             conds = list(dict.fromkeys(r["condition"] for r in part))
             for c in conds:

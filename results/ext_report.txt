@@ -1,7 +1,7 @@
 104 of 104 pages have all three answers
 seconds per question: median 41.7
 
-=== SYNTHETIC INDIAN BILLS: 104 pages (answers without JSON: {'A': 0, 'B': 0, 'C': 0})
+=== SYNTHETIC INDIAN BILLS: 104 pages (answers that could not be read: {'A': 0, 'B': 0, 'C': 0})
                               accepted right  SILENT ERRORS  95% limit  to a person  wrong abstain  no label
 plain Patram (A)                659/688  96%       39 /698       7.5%          0%            0           0
 A + rules                       650/688  94%        3 /653       1.3%          5%            0           0
